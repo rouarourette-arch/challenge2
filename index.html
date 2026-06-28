@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="main.js" defer></script>
+    <title>Hangman Game</title>
+    <link rel="stylesheet" href="mesStyle.css">
+</head>
+
+<body>
+<button id='themeBtn'>
+        🌙Dark Mode
+</button>
+<div class='container'>
+    <h1>Hangman Game</h1>
+    -- Difficulty -- 
+    <div class="difficulty">
+
+        <label>Difficulty :</label>
+
+        <select id="difficulty">
+
+            <option value="easy">Easy</option>
+
+            <option value="medium">Medium</option>
+
+            <option value="hard">Hard</option>
+
+        </select>
+
+        <button id="startBtn">
+            Start Game
+        </button>
+
+    </div>
+
+    <hr>
+
+    <!-- Hangman Drawing -->
+
+    <pre id="drawing"></pre>
+
+    <!-- Word -->
+
+    <h2 id="word"></h2>
+
+    <!-- Input -->
+
+    <div class="guess">
+
+        <input
+            type="text"
+            id="letter"
+            maxlength="1"
+            placeholder="Letter">
+
+        <button id="guessBtn">
+
+            Guess
+
+        </button>
+
+    </div>
+
+    <!-- Hint -->
+
+    <button id="hintBtn">
+
+        Hint
+
+    </button>
+
+    <!-- Restart -->
+
+    <button id="restartBtn">
+
+        Restart
+
+    </button>
+
+    <hr>
+
+    <!-- Attempts -->
+
+    <p>
+
+        Attempts Left :
+
+        <span id="attempts">
+
+            6
+
+        </span>
+
+    </p>
+
+    <!-- Timer -->
+
+    <p>
+
+        Time :
+
+        <span id="timer">
+
+            60
+
+        </span>
+        s
+    </p>
+    <!-- Highest Score -->
+    <p>
+        Highest Score :
+        <span id="highScore">
+            0
+        </span>
+    </p>
+    <!-- Wins -->
+    <p>
+        Wins :
+        <span id="wins">
+            0
+        </span>
+    </p>
+    <!-- Losses -->
+    <p>
+        Losses :
+        <span id="losses">
+            0
+        </span>
+    </p>
+    <!-- Used Letters -->
+    <p>
+        Used Letters :
+        <span id="usedLetters">
+        </span>
+    </p>
+    <!-- Message -->
+    <h2 id="message"></h2>
+<p>
+Games Played :
+<span id="gamesPlayed">
+0
+</span>
+</p>
+<p>
+Win Rate :
+<span id="winRate">
+0
+</span>
+%
+</p>
+</div><p>
+Best Time :
+<span id="bestTime">
+--
+</span>
+sec
+</p>
+<div id="bar" class="bar"></div>
+<canvas id="confetti"></canvas>
+<audio id="correctSound">
+    <source src="./dragon-studio-correct-472358 (1).mp3" type="audio/mpeg">
+</audio>
+<audio id="wrongSound">
+    <source src="./tuomas_data-wrong-answer-21-199825.mp3" type="audio/mpeg">
+</audio>
+<audio id="winSound">
+    <source src="./puyopuyomegafan1234-winner-game-sound-404167 (2).mp3" type="audio/mpeg">
+</audio>
+<audio id="loseSound">
+    <source src="./alphix-game-over-417465.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
