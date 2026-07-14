@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/home.css">
+
+    <script src="./js/words.js" defer></script>
+    <script src="./js/levels.js" defer></script>
+    <script src="./js/game.js" defer></script>
+    <script src="./js/sounds.js" defer></script>
+    <script src="./js/animation.js" defer></script>
+    <script src="./js/statistics.js" defer></script>
+    <script src="./js/ui.js" defer></script>
+    <script src="./js/app.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+        <section id="homeScreen">
+            <h1>Hangman Game</h1>
+
+            <button id="playBtn">Play</button>
+            <button id="continueBtn">Continue</button>
+        </section>
+
+        <section id="levelScreen" class="hidden">
+            <h2>Select Level</h2>
+            <div id="levelsContainer"></div>
+        </section>
+
+        <section id="difficultyScreen" class="hidden">
+            <h2>Select Difficulty</h2>
+            <div id="difficultyContainer"></div>
+        </section>
+
+        <section id="gameScreen" class="hidden">
+            <div class="topBar">
+                <div id="level"></div>
+                <div id="difficulty"></div>
+                <div id="stars"></div>
+            </div>
+            <div id="wordResult"></div>
+            <div id="loader" class="hidden">Next word...</div>
+            <div id="hangman"></div>
+
+            <div id="word"></div>
+            <div id="attempts"></div>
+            <div id="guesses"></div>
+
+            <div id="keyboard"></div>
+
+            <div class="buttons">
+                <button id="restartBtn">Restart</button>
+                <button id="homeBtn">Home</button>
+            </div>
+        </section>
+
+        <section id="resultScreen" class="hidden">
+            <div id="result"></div>
+        </section>
+    </main>
+    <canvas id="confetti"></canvas>
+    <button id="themeBtn">☀️ Light Mode</button>
+    <audio id="correctSound" src="./multimed/dragon-studio-correct-472358 (1).mp3"></audio>
+    <audio id="wrongSound" src="./multimed/tuomas_data-wrong-answer-21-199825.mp3"></audio>
+    <audio id="winSound" src="./multimed/puyopuyomegafan1234-winner-game-sound-404167 (2).mp3"></audio>
+    <audio id="loseSound" src="./multimed/alphix-game-over-417465.mp3"></audio>
+</body>
+</html>

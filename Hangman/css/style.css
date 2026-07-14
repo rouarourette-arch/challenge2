@@ -1,0 +1,442 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #222;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 760px;
+    max-width: 95%;
+    background: #333;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.55);
+    animation: screenFade 0.45s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+h1,
+h2 {
+    margin-bottom: 20px;
+    color: #ffd54f;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+    background: #2563eb;
+    color: white;
+    transition: 0.25s;
+    margin: 6px;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.06);
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.45);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: #777;
+}
+
+#playBtn,
+#resultLevelsBtn {
+    background: #4caf50;
+}
+
+#continueBtn,
+#homeBtn,
+#resultHomeBtn {
+    background: #2196f3;
+}
+
+#restartBtn {
+    background: #ff9800;
+}
+
+#levelsContainer,
+#difficultyContainer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.levelBtn,
+.difficultyBtn {
+    min-width: 120px;
+}
+
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.topBar div {
+    background: #222;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #ffd54f;
+    font-weight: bold;
+}
+
+#wordResult {
+    min-height: 38px;
+    margin: 14px 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.good-result {
+    color: #00e676;
+    animation: popResult 0.45s ease;
+}
+
+.ouch-result {
+    color: #ff5252;
+    animation: shakeResult 0.45s ease;
+}
+
+#loader {
+    margin: 10px 0;
+    color: #ffd54f;
+    font-weight: bold;
+    animation: pulseLoader 0.8s infinite alternate;
+}
+
+#word {
+    letter-spacing: 12px;
+    font-size: 38px;
+    margin: 20px 0;
+    color: white;
+    animation: wordAppear 0.35s ease;
+}
+
+#attempts,
+#guesses,
+#stars {
+    margin: 12px;
+    font-size: 18px;
+}
+
+#attempts {
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+#keyboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+    gap: 8px;
+    max-width: 560px;
+    margin: 24px auto;
+}
+
+.letterBtn {
+    padding: 12px 0;
+    font-weight: bold;
+    background: #2196f3;
+}
+
+.letterBtn:hover:not(:disabled) {
+    background: #42a5f5;
+}
+
+.buttons,
+.result-buttons {
+    margin-top: 20px;
+}
+
+#result {
+    animation: wordAppear 0.35s ease;
+}
+
+#result p {
+    margin: 12px;
+    font-size: 20px;
+}
+
+#hangman {
+    position: relative;
+    width: 160px;
+    height: 220px;
+    margin: 20px auto;
+    border-bottom: 5px solid #90ee90;
+}
+
+#hangman::before {
+    content: "";
+    position: absolute;
+    left: 30px;
+    bottom: 0;
+    width: 5px;
+    height: 200px;
+    background: #90ee90;
+}
+
+#hangman::after {
+    content: "";
+    position: absolute;
+    left: 30px;
+    top: 0;
+    width: 90px;
+    height: 5px;
+    background: #90ee90;
+}
+
+.head {
+    position: absolute;
+    top: 28px;
+    left: 95px;
+    width: 42px;
+    height: 42px;
+    border: 5px solid #90ee90;
+    border-radius: 50%;
+}
+
+.body {
+    position: absolute;
+    top: 70px;
+    left: 115px;
+    width: 5px;
+    height: 60px;
+    background: #90ee90;
+}
+
+.left-arm,
+.right-arm,
+.left-leg,
+.right-leg {
+    position: absolute;
+    width: 5px;
+    height: 45px;
+    background: #90ee90;
+    transform-origin: top;
+}
+
+.left-arm {
+    top: 82px;
+    left: 115px;
+    transform: rotate(45deg);
+}
+
+.right-arm {
+    top: 82px;
+    left: 115px;
+    transform: rotate(-45deg);
+}
+
+.left-leg {
+    top: 128px;
+    left: 115px;
+    transform: rotate(35deg);
+}
+
+.right-leg {
+    top: 128px;
+    left: 115px;
+    transform: rotate(-35deg);
+}
+
+.correct-animation {
+    animation: correctPulse 0.3s ease;
+}
+
+.wrong-animation {
+    animation: wrongShake 0.3s ease;
+}
+
+@keyframes screenFade {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes wordAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes popResult {
+    0% {
+        transform: scale(0.75);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shakeResult {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulseLoader {
+    from {
+        opacity: 0.45;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes correctPulse {
+    0% {
+        transform: scale(1);
+        color: white;
+    }
+
+    50% {
+        transform: scale(1.08);
+        color: #00e676;
+    }
+
+    100% {
+        transform: scale(1);
+        color: white;
+    }
+}
+
+@keyframes wrongShake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    50% {
+        transform: translateX(6px);
+    }
+
+    75% {
+        transform: translateX(-6px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 18px;
+    }
+
+    #word {
+        font-size: 28px;
+        letter-spacing: 8px;
+    }
+
+    button {
+        padding: 10px 16px;
+    }
+
+    .topBar {
+        justify-content: center;
+    }
+}
+#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+#themeBtn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    background: #ffd54f;
+    color: #222;
+}
+
+.light {
+    background: #f4f4f4;
+    color: #222;
+}
+
+.light .container {
+    background: white;
+    color: #222;
+}
+
+.light .topBar div {
+    background: #f1f1f1;
+    color: #222;
+}
+
+.light #word {
+    color: #222;
+}
+
+.light h1,
+.light h2 {
+    color: #222;
+}
